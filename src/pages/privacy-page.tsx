@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 
-const UPDATED = "12 de octubre de 2026";
+const UPDATED = "5 de diciembre de 2026";
 const EMAIL = "gympluscr@gmail.com";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
@@ -65,6 +65,17 @@ export default function PrivacyPage() {
             <strong>Gamificación:</strong> tu nivel, rango y logros dentro de la app.
           </li>
           <li>
+            <strong>Notificaciones:</strong> título, contenido, tipo y estado de lectura de las notificaciones que
+            recibes dentro de GYMPlus. Algunos mensajes pueden incluir información personal relacionada con tu cuenta,
+            entrenamiento, rutinas o actividad dentro de la aplicación.
+          </li>
+          <li>
+            <strong>Datos del dispositivo:</strong> identificador de instalación y token de notificaciones push
+            (FCM), plataforma utilizada (Android o iOS), estado de registro y fecha de última actividad. Estos datos
+            permiten asociar una instalación de la aplicación con tu cuenta y entregar las notificaciones
+            correspondientes.
+          </li>
+          <li>
             <strong>Datos técnicos:</strong> nuestros proveedores de infraestructura pueden registrar datos de conexión,
             como la dirección IP, con fines de seguridad y funcionamiento.
           </li>
@@ -93,12 +104,19 @@ export default function PrivacyPage() {
           <li>Permitir que crees entrenamientos, uses el modo entrenamiento y veas tu progreso.</li>
           <li>Gestionar tus solicitudes de rutina a tu coach y el registro de tus mediciones.</li>
           <li>Mostrar tu nivel, rango y logros.</li>
+          <li>
+            Enviarte notificaciones push relacionadas con el funcionamiento y las actividades de GYMPlus, como
+            rutinas asignadas por tu coach, actualizaciones de solicitudes, logros y avisos relacionados con tu cuenta.
+          </li>
+          <li>Gestionar el registro de dispositivos para entregar las notificaciones a la instalación correspondiente.</li>
           <li>Enviarte correos del sistema, como la confirmación para eliminar tu cuenta.</li>
           <li>Responder consultas y propuestas enviadas por el formulario de contacto.</li>
           <li>Mantener la seguridad del servicio y cumplir obligaciones legales.</li>
         </UL>
         <P>
-          No vendemos tus datos, no los usamos para publicidad y no enviamos correos de marketing.
+          Las notificaciones push se utilizan para comunicar información funcional relacionada con el servicio.
+          No las utilizamos para enviar publicidad ni mensajes comerciales. No vendemos tus datos, no los usamos
+          para publicidad y no enviamos correos de marketing.
         </P>
       </Section>
 
@@ -129,25 +147,58 @@ export default function PrivacyPage() {
       </Section>
 
       <Section title="6. Proveedores y transferencia internacional">
-        <P>Usamos los siguientes servicios, cuyos servidores están fuera de Costa Rica, principalmente en Estados Unidos:</P>
+        <P>
+          Usamos los siguientes servicios, cuyos servidores o infraestructura pueden estar fuera de Costa Rica,
+          principalmente en Estados Unidos:
+        </P>
         <UL>
-          <li>Supabase: base de datos (Oregón, Estados Unidos).</li>
+          <li>Supabase: base de datos y almacenamiento de información de cuentas, entrenamientos, dispositivos y notificaciones (Oregón, Estados Unidos).</li>
           <li>Railway: alojamiento del servidor de la aplicación.</li>
           <li>Cloudflare: publicación de este sitio web.</li>
           <li>Resend: envío de correos del sistema y de contacto.</li>
+          <li>
+            Firebase Cloud Messaging (Google): servicio utilizado para gestionar y entregar notificaciones push a
+            los dispositivos registrados. Para ello procesa identificadores de instalación, tokens de notificación
+            e información necesaria para entregar los mensajes.
+          </li>
+          <li>
+            Apple Push Notification service (APNs): servicio de Apple utilizado en la entrega de notificaciones
+            push a dispositivos iOS a través de Firebase Cloud Messaging.
+          </li>
         </UL>
         <P>
-          Al usar GYMPlus aceptas que tus datos se transfieran y almacenen en estos países. Exigimos a estos
-          proveedores que traten los datos únicamente para prestarnos el servicio.
+          Al usar GYMPlus reconoces que tus datos pueden transferirse y procesarse en otros países, de acuerdo con
+          la infraestructura y las condiciones de los proveedores. Procuramos que estos proveedores traten los datos
+          únicamente para prestar los servicios correspondientes.
         </P>
       </Section>
 
       <Section title="7. Permisos del dispositivo">
         <P>
-          La app solicita acceso a la <strong>cámara</strong> (y, si tu teléfono lo permite, al <strong>NFC</strong>)
-          únicamente para escanear el código QR o la etiqueta que te permite ingresar al gimnasio y activar el modo
-          entrenamiento. No guardamos fotos ni videos tomados con la cámara. La app no usa notificaciones, ubicación ni
-          otros permisos sensibles.
+          La app puede solicitar acceso a los siguientes recursos del dispositivo:
+        </P>
+        <UL>
+          <li>
+            <strong>Cámara:</strong> para escanear el código QR que te permite ingresar al gimnasio y activar el modo
+            entrenamiento. No guardamos fotos ni videos tomados con la cámara.
+          </li>
+          <li>
+            <strong>NFC:</strong> si tu teléfono lo permite, para leer etiquetas utilizadas en el acceso al gimnasio.
+          </li>
+          <li>
+            <strong>Notificaciones:</strong> para enviarte avisos relacionados con tu cuenta, entrenamientos,
+            solicitudes, logros y otras funcionalidades de GYMPlus. La aplicación solicita autorización mediante
+            los mecanismos de permisos de Android o iOS, según corresponda.
+          </li>
+        </UL>
+        <P>
+          Puedes rechazar el permiso de notificaciones o desactivarlas posteriormente desde la configuración de tu
+          dispositivo. Si lo haces, dejarás de recibir notificaciones push, aunque podrás seguir utilizando las demás
+          funcionalidades de la aplicación que no dependan de ellas.
+        </P>
+        <P>
+          La aplicación no utiliza tu ubicación ni accede a otros recursos sensibles del dispositivo para enviar
+          notificaciones.
         </P>
       </Section>
 
@@ -162,9 +213,13 @@ export default function PrivacyPage() {
 
       <Section title="9. Cuánto tiempo conservamos los datos">
         <P>
-          Conservamos tus datos mientras tu cuenta esté activa. Cuando eliminas tu cuenta aplica el proceso de la
-          sección 10. Mantenemos copias de seguridad propias por un periodo limitado; 
-          los datos eliminados o anonimizados pueden permanecer en ellas hasta que se renueven.
+          Conservamos tus datos mientras tu cuenta esté activa. Los registros de dispositivos y tokens de notificaciones
+          se conservan mientras sean necesarios para gestionar la entrega de notificaciones. Cuando eliminas tu cuenta,
+          estos registros y tokens asociados también se eliminan o desactivan como parte del proceso de la sección 10.
+        </P>
+        <P>
+          Mantenemos copias de seguridad propias por un periodo limitado; los datos eliminados o anonimizados pueden
+          permanecer en ellas hasta que se renueven.
         </P>
       </Section>
 
@@ -183,7 +238,12 @@ export default function PrivacyPage() {
         <P>
           Te enviaremos un correo con un enlace de confirmación válido por 15 minutos. Tras confirmar, tu cuenta
           entra en un periodo de procesamiento de 30 días. Al terminar, tus datos que permiten identificarte (nombre,
-          apellidos, correo, contraseña, foto de perfil y los detalles de tus solicitudes de rutina) se eliminan o se anonimizan de forma irreversible.
+          apellidos, correo, contraseña, foto de perfil y los detalles de tus solicitudes de rutina) se eliminan o se
+          anonimizan de forma irreversible.
+        </P>
+        <P>
+          Los registros de dispositivos y tokens de notificaciones asociados a tu cuenta también se eliminan o
+          desactivan como parte de este proceso.
         </P>
         <P>
           <strong>Qué se conserva:</strong> tus datos de entrenamiento y mediciones se mantienen sin ningún dato que
@@ -207,14 +267,17 @@ export default function PrivacyPage() {
         <P>
           Aplicamos medidas razonables para proteger tus datos: conexiones cifradas (HTTPS), contraseñas almacenadas
           de forma protegida y nunca en texto legible, y acceso a los datos limitado por rol (gimnasio, coach y
-          usuario). Ningún sistema es completamente seguro. Si ocurre un incidente que afecte tus datos, te
-          lo informaremos por correo electrónico y a las autoridades cuando corresponda.
+          usuario). Los tokens de notificaciones y los registros de dispositivos se utilizan para gestionar la
+          entrega de mensajes a las instalaciones registradas. Ningún sistema es completamente seguro. Si ocurre un
+          incidente que afecte tus datos, te lo informaremos por correo electrónico y a las autoridades cuando corresponda.
         </P>
       </Section>
 
       <Section title="13. Cookies y analítica">
         <P>
           Este sitio y la app no usan cookies de seguimiento, publicidad ni herramientas de analítica de terceros.
+          La aplicación utiliza Firebase Cloud Messaging para la entrega de notificaciones push, según se describe
+          en la sección 6.
         </P>
       </Section>
 
@@ -233,3 +296,4 @@ export default function PrivacyPage() {
     </article>
   );
 }
+
