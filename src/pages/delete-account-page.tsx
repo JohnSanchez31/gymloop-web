@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { DeletionRequestForm } from "@/features/account-deletion/request-form";
 
-// Usa EXACTAMENTE los nombres que aparecen en tu ficha de Google Play.
 const APP_NAME = "GYM+";
 const DEVELOPER = "John Sánchez C";
 const EMAIL = "gympluscr@gmail.com";
